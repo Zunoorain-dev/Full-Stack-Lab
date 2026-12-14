@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facebook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ============ TOP NAVBAR ============ -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="#" class="fb-logo" aria-label="Facebook">f</a>
+      <label class="search">
+        <span>&#128269;</span>
+        <input type="text" placeholder="Search Facebook">
+      </label>
+    </div>
+
+    <nav class="nav-center">
+      <a href="#" class="active" title="Home">&#8962;</a>
+      <a href="#" title="Video">&#9654;</a>
+      <a href="#" title="Marketplace">&#127978;</a>
+      <a href="#" title="Groups">&#128101;</a>
+      <a href="#" title="Gaming">&#127918;</a>
+    </nav>
+
+    <div class="nav-right">
+      <a href="#" class="circle" title="Menu">&#9638;</a>
+      <a href="#" class="circle" title="Messenger">&#128172;<span class="badge">3</span></a>
+      <a href="#" class="circle" title="Notifications">&#128276;<span class="badge">9+</span></a>
+      <a href="#" class="avatar av-me" title="Abdullah Khan">AK</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- ============ LEFT SIDEBAR ============ -->
+    <aside class="left">
+      <a href="#" class="side-item"><span class="avatar av-me">AK</span>Abdullah Khan</a>
+      <a href="#" class="side-item"><span class="ic ic-blue">&#128101;</span>Friends</a>
+      <a href="#" class="side-item"><span class="ic ic-blue">&#128339;</span>Memories</a>
+      <a href="#" class="side-item"><span class="ic ic-purple">&#128278;</span>Saved</a>
+      <a href="#" class="side-item"><span class="ic ic-blue">&#128106;</span>Groups</a>
+      <a href="#" class="side-item"><span class="ic ic-blue">&#127909;</span>Video</a>
+      <a href="#" class="side-item"><span class="ic ic-teal">&#127978;</span>Marketplace</a>
+      <a href="#" class="side-item"><span class="ic ic-blue">&#128240;</span>Feeds</a>
+      <a href="#" class="side-item"><span class="ic ic-red">&#128197;</span>Events</a>
+      <a href="#" class="side-item"><span class="ic ic-gray">&#8964;</span>See more</a>
+
+      <hr>
+      <h4>Your shortcuts</h4>
+      <a href="#" class="side-item"><span class="sq sq-1">AU</span>Air University CS Society</a>
+      <a href="#" class="side-item"><span class="sq sq-2">B5</span>BSCS-V-B Class Group</a>
+      <a href="#" class="side-item"><span class="sq sq-3">WD</span>Web Developers Pakistan</a>
+
+      <p class="legal">Privacy · Terms · Advertising · Ad choices · Cookies · More · Meta &copy; 2026</p>
+    </aside>
+
+    <!-- ============ FEED ============ -->
+    <main class="feed">
+      <!-- Stories -->
+      <section class="stories">
+        <div class="story create">
+          <div class="story-img me-bg"></div>
+          <span class="plus">+</span>
+          <p>Create story</p>
+        </div>
+        <div class="story s1"><span class="avatar ring av-a">HA</span><p>Hamza Ali</p></div>
+        <div class="story s2"><span class="avatar ring av-b">ZF</span><p>Zainab Fatima</p></div>
+        <div class="story s3"><span class="avatar ring av-c">UR</span><p>Usman Raza</p></div>
+        <div class="story s4"><span class="avatar ring av-d">AS</span><p>Ayesha Siddiqui</p></div>
+      </section>
+
+      <!-- Composer -->
+      <section class="card composer">
+        <div class="composer-top">
+          <span class="avatar av-me">AK</span>
+          <input type="text" placeholder="What's on your mind, Abdullah?">
+        </div>
+        <div class="composer-actions">
+          <a href="#"><span class="red">&#127909;</span>Live video</a>
+          <a href="#"><span class="green">&#128247;</span>Photo/video</a>
+          <a href="#"><span class="yellow">&#128578;</span>Feeling/activity</a>
+        </div>
+      </section>
+
+      <!-- Post 1: image post -->
+      <article class="card post">
+        <header class="post-head">
+          <span class="avatar av-a">HA</span>
+          <div>
+            <a href="#"><b>Hamza Ali</b></a>
+            <small>2 h · &#127758;</small>
+          </div>
+          <span class="dots">&#8943;</span>
+        </header>
+        <p class="post-text">Finally deployed my first full stack project 🚀 Next.js + Supabase. Six weeks of late nights, totally worth it!</p>
+        <div class="post-media media-code">
+          <pre><span class="k">export default</span> <span class="f">function</span> <span class="n">App</span>() {
+  <span class="k">return</span> &lt;<span class="t">h1</span>&gt;Hello, World!&lt;/<span class="t">h1</span>&gt;
+}</pre>
+        </div>
+        <div class="post-stats">
+          <span><span class="react like">&#128077;</span><span class="react love">&#10084;</span> 248</span>
+          <span>36 comments · 5 shares</span>
+        </div>
+        <div class="post-actions">
+          <label class="like-btn"><input type="checkbox"><span>&#128077; Like</span></label>
+          <a href="#">&#128172; Comment</a>
+          <a href="#">&#8599; Share</a>
+        </div>
+      </article>
+
+      <!-- Post 2: page post with gradient text background -->
+      <article class="card post">
+        <header class="post-head">
+          <span class="sq sq-1">AU</span>
+          <div>
+            <a href="#"><b>Air University CS Society</b></a>
+            <small>5 h · &#128101;</small>
+          </div>
+          <span class="dots">&#8943;</span>
+        </header>
+        <div class="post-media media-gradient">
+          <p>Hackathon 2026 registrations are OPEN! 💻<br>48 hours · 3 tracks · Rs. 200,000 in prizes</p>
+        </div>
+        <div class="post-stats">
+          <span><span class="react like">&#128077;</span><span class="react wow">&#128558;</span> 1.2K</span>
+          <span>184 comments · 97 shares</span>
+        </div>
+        <div class="post-actions">
+          <label class="like-btn"><input type="checkbox"><span>&#128077; Like</span></label>
+          <a href="#">&#128172; Comment</a>
+          <a href="#">&#8599; Share</a>
+        </div>
+      </article>
+
+      <!-- Post 3: text post -->
+      <article class="card post">
+        <header class="post-head">
+          <span class="avatar av-b">ZF</span>
+          <div>
+            <a href="#"><b>Zainab Fatima</b></a>
+            <small>Yesterday at 9:14 PM · &#127758;</small>
+          </div>
+          <span class="dots">&#8943;</span>
+        </header>
+        <p class="post-text">Does anyone have notes for Design and Analysis of Algorithms, Week 3 (Master Theorem)? 🙏 Quiz on Thursday!</p>
+        <div class="post-stats">
+          <span><span class="react like">&#128077;</span> 42</span>
+          <span>19 comments</span>
+        </div>
+        <div class="post-actions">
+          <label class="like-btn"><input type="checkbox"><span>&#128077; Like</span></label>
+          <a href="#">&#128172; Comment</a>
+          <a href="#">&#8599; Share</a>
+        </div>
+      </article>
+    </main>
+
+    <!-- ============ RIGHT SIDEBAR ============ -->
+    <aside class="right">
+      <h4>Sponsored</h4>
+      <a href="#" class="sponsor">
+        <div class="sp-img sp-1">&lt;/&gt;</div>
+        <div><b>Learn Full Stack in 12 Weeks</b><small>codeacademy.pk</small></div>
+      </a>
+      <a href="#" class="sponsor">
+        <div class="sp-img sp-2">&#9749;</div>
+        <div><b>Student Deal: 30% off</b><small>chaiwala.pk</small></div>
+      </a>
+
+      <hr>
+      <h4>Birthdays</h4>
+      <p class="bday">&#127873; <b>Usman Raza</b> has a birthday today.</p>
+
+      <hr>
+      <div class="contacts-head">
+        <h4>Contacts</h4>
+        <span>&#128269; &#8943;</span>
+      </div>
+      <a href="#" class="side-item contact"><span class="avatar av-a online">HA</span>Hamza Ali</a>
+      <a href="#" class="side-item contact"><span class="avatar av-b online">ZF</span>Zainab Fatima</a>
+      <a href="#" class="side-item contact"><span class="avatar av-c">UR</span>Usman Raza</a>
+      <a href="#" class="side-item contact"><span class="avatar av-d online">AS</span>Ayesha Siddiqui</a>
+      <a href="#" class="side-item contact"><span class="avatar av-e">BN</span>Bilal Naveed</a>
+      <a href="#" class="side-item contact"><span class="avatar av-f online">SK</span>Shahrukh Kaleem</a>
+    </aside>
+  </div>
+</body>
+</html>

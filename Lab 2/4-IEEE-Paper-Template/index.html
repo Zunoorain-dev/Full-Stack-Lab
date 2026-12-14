@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IEEE Paper: Constraint-Based Timetable Generation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="title-block">
+      <h1>A Constraint-Based Approach to Automated University Timetable Generation</h1>
+      <div class="author-row">
+        <div class="author">
+          <p class="name">Abdullah Khan</p>
+          <p><i>Department of Computer Science</i></p>
+          <p><i>Air University</i></p>
+          <p>Islamabad, Pakistan</p>
+          <p>abdullah.khan@example.com</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="two-col">
+      <p class="abstract"><span class="lead-in">Abstract</span>—University course timetabling assigns lectures and labs to rooms and time slots while satisfying hard constraints (no clashes for teachers, rooms or student groups) and soft constraints (preferred slots, balanced daily load). This paper models timetabling as a constraint satisfaction problem (CSP) and solves it with backtracking search enhanced by the minimum-remaining-values heuristic and forward checking. Experiments on a department with six courses, eight teachers and eleven rooms show that the heuristics cut explored states by over 90% compared with plain backtracking and always produce clash-free timetables.</p>
+
+      <p class="index-terms"><span class="lead-in">Index Terms</span>—timetabling, constraint satisfaction, backtracking, heuristics, scheduling</p>
+
+      <h2>Introduction</h2>
+      <p>Every semester, academic departments must build a weekly timetable that fits all courses into a limited number of rooms and slots. Done by hand, the process takes days and often leaves clashes that are found only after classes begin. Automated timetabling has been studied for decades [1], [2], but many small institutions still use spreadsheets.</p>
+      <p>This paper presents a lightweight solver aimed at a single department. Our contributions are: (i) a clear CSP model of the departmental timetable, (ii) an evaluation of two classic search heuristics on real data, and (iii) a web front end built with HTML and CSS that renders the result in the university's familiar grid format.</p>
+
+      <h2>Related Work</h2>
+      <p>Schaerf [1] surveys school, course and examination timetabling and classifies the main solution techniques. Burke and Petrovic [2] review metaheuristic and hyper-heuristic approaches. Carter and Laporte [3] focus on practical course timetabling and point out how much real-world constraints vary between institutions. Our work follows the CSP formulation described in [4].</p>
+
+      <h2>Problem Formulation</h2>
+      <h3>Variables and Domains</h3>
+      <p>Each variable <i>x<sub>i</sub></i> is a single class meeting (e.g., one Linear Algebra lecture). Its domain <i>D<sub>i</sub></i> is the set of (day, slot, room) triples whose room type and capacity suit the class. Labs need three consecutive slots in a lab room.</p>
+
+      <h3>Constraints</h3>
+      <ul>
+        <li><i>Teacher clash:</i> a teacher cannot hold two meetings in the same slot.</li>
+        <li><i>Room clash:</i> a room hosts at most one meeting per slot.</li>
+        <li><i>Group clash:</i> a section attends at most one meeting per slot.</li>
+        <li><i>Soft load:</i> no section should have more than five contact hours per day.</li>
+      </ul>
+
+      <h3>Objective</h3>
+      <p>Hard constraints must hold. Among feasible timetables we minimise the weighted soft-constraint penalty</p>
+      <div class="eq">
+        <span><i>P</i> = Σ<sub><i>k</i></sub> <i>w</i><sub><i>k</i></sub> · <i>v</i><sub><i>k</i></sub></span>
+        <span class="eq-num">(1)</span>
+      </div>
+      <p class="no-indent">where <i>v<sub>k</sub></i> counts the violations of soft constraint <i>k</i> and <i>w<sub>k</sub></i> is its weight.</p>
+
+      <h2>Solution Method</h2>
+      <p>We use depth-first backtracking. At each step the solver picks the unassigned variable with the fewest legal values left (minimum remaining values, MRV) and, after each assignment, removes conflicting values from the domains of its neighbours (forward checking, FC). If any domain becomes empty, the solver backtracks at once.</p>
+
+      <figure class="fig">
+        <div class="fig-box">
+          <svg viewBox="0 0 240 120" role="img" aria-label="Search tree diagram">
+            <g font-family="Times New Roman" font-size="9" text-anchor="middle">
+              <circle cx="120" cy="16" r="10" fill="none" stroke="#000"/><text x="120" y="19">∅</text>
+              <line x1="113" y1="23" x2="62" y2="50" stroke="#000"/>
+              <line x1="127" y1="23" x2="178" y2="50" stroke="#000"/>
+              <circle cx="58" cy="58" r="10" fill="none" stroke="#000"/><text x="58" y="61">x₁</text>
+              <circle cx="182" cy="58" r="10" fill="none" stroke="#000"/><text x="182" y="61">x₁′</text>
+              <line x1="52" y1="66" x2="32" y2="92" stroke="#000"/>
+              <line x1="64" y1="66" x2="84" y2="92" stroke="#000"/>
+              <line x1="182" y1="68" x2="182" y2="92" stroke="#000" stroke-dasharray="3 2"/>
+              <circle cx="30" cy="100" r="10" fill="#000"/><text x="30" y="103" fill="#fff">✕</text>
+              <circle cx="86" cy="100" r="10" fill="none" stroke="#000"/><text x="86" y="103">x₂</text>
+              <text x="182" y="104" font-style="italic">pruned by FC</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>Fig. 1. Part of the search tree. Forward checking prunes the right branch before it is expanded.</figcaption>
+      </figure>
+
+      <h2>Experimental Results</h2>
+      <p>We tested the solver on the Fall 2026 data for one BSCS section: 19 weekly meetings (including three three-hour labs), eight teachers, eleven rooms and 35 slots. Table I reports the average of ten runs.</p>
+
+      <figure class="tbl">
+        <figcaption>TABLE I<br><span class="sc">Search Performance</span></figcaption>
+        <table>
+          <thead>
+            <tr><th>Method</th><th>States explored</th><th>Time (ms)</th><th>Clashes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Backtracking</td><td>48,211</td><td>912</td><td>0</td></tr>
+            <tr><td>+ MRV</td><td>6,904</td><td>141</td><td>0</td></tr>
+            <tr><td>+ MRV + FC</td><td>3,317</td><td>77</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </figure>
+
+      <p>MRV alone reduced the explored states by about 86%, and adding forward checking brought the total reduction to 93%. All methods found clash-free timetables, but only the heuristic versions stayed fast enough for interactive use.</p>
+
+      <h2>Conclusion</h2>
+      <p>A simple CSP model with two textbook heuristics is enough to generate clash-free departmental timetables in well under a second. In future we plan to add room-preference constraints and to compare the method with simulated annealing on multi-department data.</p>
+
+      <h2 class="plain">Acknowledgment</h2>
+      <p>The author thanks the Department of Computer Science, Air University, for providing anonymised timetable data.</p>
+
+      <h2 class="plain">References</h2>
+      <ol class="references">
+        <li>A. Schaerf, “A survey of automated timetabling,” <i>Artificial Intelligence Review</i>, vol. 13, no. 2, pp. 87–127, 1999.</li>
+        <li>E. K. Burke and S. Petrovic, “Recent research directions in automated timetabling,” <i>European Journal of Operational Research</i>, vol. 140, no. 2, pp. 266–280, 2002.</li>
+        <li>M. W. Carter and G. Laporte, “Recent developments in practical course timetabling,” in <i>Practice and Theory of Automated Timetabling II</i>, LNCS vol. 1408. Berlin: Springer, 1998, pp. 3–19.</li>
+        <li>S. Russell and P. Norvig, <i>Artificial Intelligence: A Modern Approach</i>, 4th ed. Hoboken, NJ: Pearson, 2020.</li>
+      </ol>
+    </div>
+  </div>
+</body>
+</html>

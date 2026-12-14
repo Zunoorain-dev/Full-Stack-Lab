@@ -1,0 +1,127 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: #000;
+  padding: 16px;
+}
+
+.sheet {
+  max-width: 1100px;
+  margin: 0 auto;
+  overflow-x: auto;
+}
+
+/* ---------- title ---------- */
+.sheet-head {
+  position: relative;
+  min-width: 960px;
+  height: 72px;
+}
+.sheet-head h1 {
+  position: absolute;
+  right: 18%;
+  top: 0;
+  font-size: 46px;
+  font-weight: normal;
+}
+.uni {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-size: 14px;
+}
+
+/* ---------- grid ---------- */
+table {
+  width: 100%;
+  min-width: 960px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border-top: 2px solid #000;
+  border-bottom: 2px solid #000;
+}
+
+th, td {
+  border: 1px solid #000;
+  text-align: center;
+}
+
+/* header row: time range with a smaller sub-label underneath */
+thead th {
+  height: 82px;
+  font-size: 14px;
+  font-weight: normal;
+  vertical-align: middle;
+}
+thead th small {
+  display: block;
+  font-size: 10px;
+  margin-top: 16px;
+}
+.corner, .day { width: 112px; border-right: 2px solid #000; border-left: none; }
+
+/* big day abbreviations */
+.day {
+  font-size: 48px;
+  font-weight: normal;
+  text-align: left;
+  padding-left: 10px;
+}
+
+tbody tr { height: 150px; }
+
+/* each lecture cell: teacher at top, subject in the middle, room at the bottom */
+td {
+  vertical-align: top;
+  padding: 8px 4px 6px;
+}
+td > span { display: block; }
+
+.teacher {
+  font-size: 10px;
+  line-height: 1.2;
+  min-height: 36px;
+}
+.subject {
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.25;
+  height: 64px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.room {
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+/* lab cells span three slots and use larger, regular-weight text */
+.lab { padding-top: 6px; }
+.lab .teacher {
+  font-size: 18px;
+  text-align: left;
+  padding-left: 16px;
+  min-height: 30px;
+}
+.lab .subject {
+  font-size: 18px;
+  font-weight: normal;
+  height: 72px;
+}
+.lab .room {
+  font-size: 16px;
+  margin-top: 6px;
+}
+
+.generated {
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+@media print {
+  body { padding: 0; }
+  @page { size: landscape; margin: 10mm; }
+}

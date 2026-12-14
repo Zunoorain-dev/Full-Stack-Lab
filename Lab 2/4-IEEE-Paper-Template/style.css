@@ -1,0 +1,148 @@
+/* IEEE conference layout on A4:
+   top 19mm, bottom 43mm, sides 14.32mm, column gap 4.22mm, Times 10pt. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: #3b3f45; }
+
+body {
+  font-family: "Times New Roman", Times, serif;
+  color: #000;
+  padding: 40px 12px;
+}
+
+.page {
+  width: 210mm;
+  max-width: 100%;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 19mm 14.32mm 43mm;
+  background: #fff;
+  box-shadow: 0 0 0 1px #000, 0 20px 50px rgba(0, 0, 0, 0.6);
+  font-size: 10pt;
+  line-height: 12pt;
+  counter-reset: sec;
+}
+
+/* ---------- title and author ---------- */
+.title-block { text-align: center; margin-bottom: 20pt; }
+.title-block h1 {
+  font-size: 24pt;
+  line-height: 28pt;
+  font-weight: normal;
+  margin-bottom: 18pt;
+}
+.author-row { display: flex; justify-content: center; gap: 40pt; }
+.author p { font-size: 10pt; line-height: 12pt; }
+.author .name { font-size: 11pt; margin-bottom: 2pt; }
+
+/* ---------- two columns ---------- */
+.two-col {
+  columns: 2;
+  column-gap: 4.22mm;
+  column-fill: balance;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.two-col > p { text-indent: 14pt; }
+.two-col p.no-indent { text-indent: 0; }
+
+.abstract, .index-terms {
+  font-size: 9pt;
+  line-height: 10.5pt;
+  font-weight: bold;
+  text-indent: 14pt;
+  margin-bottom: 10pt;
+}
+.lead-in { font-style: italic; }
+
+/* Level-1 heads: I. INTRODUCTION in small caps, centred */
+.two-col h2 {
+  font-size: 10pt;
+  font-weight: normal;
+  font-variant: small-caps;
+  letter-spacing: 0.3px;
+  text-align: center;
+  margin: 12pt 0 5pt;
+  break-after: avoid;
+  counter-increment: sec;
+  counter-reset: sub;
+}
+.two-col h2::before { content: counter(sec, upper-roman) ".\00a0\00a0"; }
+.two-col h2.plain { counter-increment: none; }
+.two-col h2.plain::before { content: none; }
+
+/* Level-2 heads: A. Italic, left aligned */
+.two-col h3 {
+  font-size: 10pt;
+  font-weight: normal;
+  font-style: italic;
+  margin: 7pt 0 3pt;
+  break-after: avoid;
+  counter-increment: sub;
+}
+.two-col h3::before { content: counter(sub, upper-alpha) ".\00a0\00a0"; }
+
+.two-col ul { padding-left: 14pt; margin: 3pt 0; }
+.two-col ul li { margin-bottom: 2pt; }
+
+/* numbered equation */
+.eq {
+  position: relative;
+  text-align: center;
+  margin: 6pt 0;
+  break-inside: avoid;
+}
+.eq-num { position: absolute; right: 0; }
+
+/* ---------- figure ---------- */
+figure { break-inside: avoid; margin: 10pt 0; }
+.fig-box svg { display: block; width: 100%; height: auto; }
+.fig figcaption { font-size: 8pt; line-height: 9pt; text-align: justify; margin-top: 4pt; }
+
+/* ---------- table ---------- */
+.tbl figcaption { text-align: center; font-size: 8pt; line-height: 10pt; margin-bottom: 4pt; }
+.sc { font-variant: small-caps; }
+.tbl table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8pt;
+  text-align: center;
+}
+.tbl thead tr { border-top: 1.2px solid #000; border-bottom: 0.6px solid #000; }
+.tbl tbody tr:last-child { border-bottom: 1.2px solid #000; }
+.tbl th { font-weight: bold; padding: 2pt 3pt; }
+.tbl td { padding: 1.5pt 3pt; }
+.tbl td:first-child, .tbl th:first-child { text-align: left; }
+
+/* ---------- references: [1] hanging labels ---------- */
+.references {
+  list-style: none;
+  counter-reset: ref;
+  font-size: 8pt;
+  line-height: 9.5pt;
+  text-align: justify;
+}
+.references li {
+  counter-increment: ref;
+  position: relative;
+  padding-left: 18pt;
+  margin-bottom: 3pt;
+  break-inside: avoid;
+}
+.references li::before { content: "[" counter(ref) "]"; position: absolute; left: 0; }
+
+/* ---------- print and mobile ---------- */
+@media print {
+  @page { size: A4; margin: 0; }
+  html { background: none; }
+  body { padding: 0; }
+  .page { box-shadow: none; }
+}
+
+@media (max-width: 800px) {
+  .page { padding: 28px 18px; min-height: 0; }
+  .two-col { columns: 1; }
+  .title-block h1 { font-size: 18pt; line-height: 22pt; }
+}

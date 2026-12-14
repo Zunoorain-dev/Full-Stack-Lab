@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skycast · Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- State lives in form controls; CSS reads it with :checked and :has(). No JavaScript. -->
+  <input type="radio" name="city" id="isb" class="hidden" checked>
+  <input type="radio" name="city" id="lhr" class="hidden">
+  <input type="radio" name="city" id="mur" class="hidden">
+  <input type="radio" name="city" id="khi" class="hidden">
+  <input type="checkbox" id="unit" class="hidden">
+
+  <div class="app">
+    <!-- ============ SIDEBAR: city cards act as tabs ============ -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon"></span>
+        <b>Skycast</b>
+      </div>
+
+      <label class="search"><span>&#128269;</span><input type="text" placeholder="Search city…"></label>
+
+      <p class="side-title">Saved locations</p>
+      <div class="city-list">
+        <label for="isb" class="city-card">
+          <span><b>Islamabad</b><small>Sunny</small></span>
+          <span class="mini">&#9728;&#65039;</span>
+          <strong><i class="c">31°</i><i class="f">88°</i></strong>
+        </label>
+        <label for="lhr" class="city-card">
+          <span><b>Lahore</b><small>Thunderstorm</small></span>
+          <span class="mini">&#9928;&#65039;</span>
+          <strong><i class="c">26°</i><i class="f">79°</i></strong>
+        </label>
+        <label for="mur" class="city-card">
+          <span><b>Murree</b><small>Snowfall</small></span>
+          <span class="mini">&#10052;&#65039;</span>
+          <strong><i class="c">-2°</i><i class="f">28°</i></strong>
+        </label>
+        <label for="khi" class="city-card">
+          <span><b>Karachi</b><small>Clear night</small></span>
+          <span class="mini">&#127769;</span>
+          <strong><i class="c">24°</i><i class="f">75°</i></strong>
+        </label>
+      </div>
+
+      <label for="unit" class="unit-toggle">
+        <span>°C</span><span>°F</span><i></i>
+      </label>
+    </aside>
+
+    <!-- ============ MAIN: one panel per city ============ -->
+    <main class="panels">
+
+      <!-- ISLAMABAD: SUNNY -->
+      <section class="panel p-isb sunny">
+        <div class="scene">
+          <div class="sun"><span class="rays"></span></div>
+          <div class="cloud c1"></div>
+          <div class="cloud c2"></div>
+          <div class="hills"></div>
+        </div>
+        <div class="info">
+          <p class="place">Islamabad, Pakistan <small>Thu · 2:40 PM</small></p>
+          <h1 class="temp"><span class="c">31°</span><span class="f">88°</span></h1>
+          <p class="cond">Sunny · Feels like <span class="c">33°</span><span class="f">91°</span></p>
+          <div class="details">
+            <div><small>Humidity</small><b>38%</b></div>
+            <div><small>Wind</small><b>12 km/h</b></div>
+            <div><small>UV index</small><b>8 · High</b></div>
+            <div><small>AQI</small><b>74 · Fair</b></div>
+          </div>
+          <div class="hourly">
+            <div><small>3 PM</small>&#9728;&#65039;<b>31°</b></div>
+            <div><small>4 PM</small>&#9728;&#65039;<b>30°</b></div>
+            <div><small>5 PM</small>&#9925;<b>29°</b></div>
+            <div><small>6 PM</small>&#127749;<b>27°</b></div>
+            <div><small>7 PM</small>&#127769;<b>25°</b></div>
+            <div><small>8 PM</small>&#127769;<b>24°</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAHORE: THUNDERSTORM -->
+      <section class="panel p-lhr rainy">
+        <div class="scene">
+          <div class="flash"></div>
+          <div class="cloud dark c1"></div>
+          <div class="cloud dark c2"></div>
+          <div class="cloud dark c3"></div>
+          <div class="rain"></div>
+          <div class="rain back"></div>
+          <div class="city-skyline"></div>
+        </div>
+        <div class="info">
+          <p class="place">Lahore, Pakistan <small>Thu · 2:40 PM</small></p>
+          <h1 class="temp"><span class="c">26°</span><span class="f">79°</span></h1>
+          <p class="cond">Thunderstorm · Feels like <span class="c">29°</span><span class="f">84°</span></p>
+          <div class="details">
+            <div><small>Humidity</small><b>91%</b></div>
+            <div><small>Wind</small><b>34 km/h</b></div>
+            <div><small>Rain</small><b>18 mm</b></div>
+            <div><small>Visibility</small><b>3 km</b></div>
+          </div>
+          <div class="hourly">
+            <div><small>3 PM</small>&#9928;&#65039;<b>26°</b></div>
+            <div><small>4 PM</small>&#127783;&#65039;<b>25°</b></div>
+            <div><small>5 PM</small>&#127783;&#65039;<b>25°</b></div>
+            <div><small>6 PM</small>&#9729;&#65039;<b>24°</b></div>
+            <div><small>7 PM</small>&#9729;&#65039;<b>24°</b></div>
+            <div><small>8 PM</small>&#127769;<b>23°</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MURREE: SNOW -->
+      <section class="panel p-mur snowy">
+        <div class="scene">
+          <div class="snow s1"></div>
+          <div class="snow s2"></div>
+          <div class="snow s3"></div>
+          <div class="pines"></div>
+          <div class="snow-ground"></div>
+        </div>
+        <div class="info">
+          <p class="place">Murree, Pakistan <small>Thu · 2:40 PM</small></p>
+          <h1 class="temp"><span class="c">-2°</span><span class="f">28°</span></h1>
+          <p class="cond">Snowfall · Feels like <span class="c">-7°</span><span class="f">19°</span></p>
+          <div class="details">
+            <div><small>Humidity</small><b>84%</b></div>
+            <div><small>Wind</small><b>21 km/h</b></div>
+            <div><small>Snow depth</small><b>14 cm</b></div>
+            <div><small>Road</small><b>Chains req.</b></div>
+          </div>
+          <div class="hourly">
+            <div><small>3 PM</small>&#10052;&#65039;<b>-2°</b></div>
+            <div><small>4 PM</small>&#10052;&#65039;<b>-3°</b></div>
+            <div><small>5 PM</small>&#127784;&#65039;<b>-3°</b></div>
+            <div><small>6 PM</small>&#127784;&#65039;<b>-4°</b></div>
+            <div><small>7 PM</small>&#9729;&#65039;<b>-5°</b></div>
+            <div><small>8 PM</small>&#9729;&#65039;<b>-6°</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KARACHI: CLEAR NIGHT -->
+      <section class="panel p-khi night">
+        <div class="scene">
+          <div class="stars"></div>
+          <div class="stars small"></div>
+          <div class="moon"></div>
+          <div class="shooting"></div>
+          <div class="sea"></div>
+        </div>
+        <div class="info">
+          <p class="place">Karachi, Pakistan <small>Thu · 2:40 AM (demo)</small></p>
+          <h1 class="temp"><span class="c">24°</span><span class="f">75°</span></h1>
+          <p class="cond">Clear night · Feels like <span class="c">26°</span><span class="f">79°</span></p>
+          <div class="details">
+            <div><small>Humidity</small><b>72%</b></div>
+            <div><small>Sea breeze</small><b>18 km/h</b></div>
+            <div><small>Moon</small><b>Waxing 82%</b></div>
+            <div><small>Sunrise</small><b>6:24 AM</b></div>
+          </div>
+          <div class="hourly">
+            <div><small>3 AM</small>&#127769;<b>24°</b></div>
+            <div><small>4 AM</small>&#127769;<b>23°</b></div>
+            <div><small>5 AM</small>&#127769;<b>23°</b></div>
+            <div><small>6 AM</small>&#127749;<b>24°</b></div>
+            <div><small>7 AM</small>&#9728;&#65039;<b>26°</b></div>
+            <div><small>8 AM</small>&#9728;&#65039;<b>28°</b></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

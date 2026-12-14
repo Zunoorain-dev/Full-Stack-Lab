@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abdullah Khan | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="#" class="brand">abdullah<span>.khan</span></a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-btn">Hire me &rarr;</a>
+  </nav>
+
+  <main class="bento">
+    <!-- Intro tile -->
+    <section class="tile intro">
+      <span class="status"><i></i> Open to internships</span>
+      <h1>Hi, I'm <em>Abdullah Khan</em>.<br>I design &amp; build for the web.</h1>
+      <p>BSCS 5th semester student at Air University, Islamabad. I like clean layouts, careful typography and interfaces that feel good to use.</p>
+      <div class="intro-actions">
+        <a href="#work" class="btn dark">See my work</a>
+        <a href="#contact" class="btn light">Contact me</a>
+      </div>
+    </section>
+
+    <!-- Photo / monogram tile -->
+    <section class="tile photo" aria-label="Abdullah Khan">
+      <!-- Replace with <img src="profile.jpg" alt="Abdullah Khan"> to show a real photo -->
+      <div class="mono">AK</div>
+      <span class="sticker">&#9733; BSCS-V-B</span>
+    </section>
+
+    <!-- Location tile -->
+    <section class="tile location">
+      <div class="map" aria-hidden="true"><span class="pin"></span></div>
+      <p><b>Islamabad, Pakistan</b><small>PKT · UTC+5</small></p>
+    </section>
+
+    <!-- Stats tile -->
+    <section class="tile stats">
+      <div><strong>5<sup>th</sup></strong><span>Semester</span></div>
+      <div><strong>6+</strong><span>Web projects</span></div>
+      <div><strong>100%</strong><span>HTML + CSS labs</span></div>
+    </section>
+
+    <!-- Stack tile with infinite marquee -->
+    <section class="tile stack" id="stack">
+      <h2>Tech stack</h2>
+      <div class="marquee">
+        <ul>
+          <li>HTML5</li><li>CSS3</li><li>Flexbox</li><li>CSS Grid</li><li>JavaScript</li><li>React</li><li>Git</li><li>GitHub</li><li>C++</li><li>Python</li><li>SQL</li><li>Figma</li>
+          <li aria-hidden="true">HTML5</li><li aria-hidden="true">CSS3</li><li aria-hidden="true">Flexbox</li><li aria-hidden="true">CSS Grid</li><li aria-hidden="true">JavaScript</li><li aria-hidden="true">React</li><li aria-hidden="true">Git</li><li aria-hidden="true">GitHub</li><li aria-hidden="true">C++</li><li aria-hidden="true">Python</li><li aria-hidden="true">SQL</li><li aria-hidden="true">Figma</li>
+        </ul>
+      </div>
+      <div class="levels">
+        <div><span>Frontend (HTML / CSS)</span><meter min="0" max="100" value="90"></meter></div>
+        <div><span>JavaScript</span><meter min="0" max="100" value="70"></meter></div>
+        <div><span>Databases (SQL)</span><meter min="0" max="100" value="65"></meter></div>
+        <div><span>C++ / Problem solving</span><meter min="0" max="100" value="75"></meter></div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <h2 class="section-label" id="work">Selected work</h2>
+
+    <a href="#" class="tile project p-weather">
+      <div class="p-art">&#9925;</div>
+      <div class="p-info">
+        <span class="p-tag">Custom UI · CSS only</span>
+        <h3>Skycast Weather App</h3>
+        <p>Animated weather scenes, city tabs and forecast cards, all with no JavaScript.</p>
+      </div>
+      <span class="arrow">&#8599;</span>
+    </a>
+
+    <a href="#" class="tile project p-fb">
+      <div class="p-art">f</div>
+      <div class="p-info">
+        <span class="p-tag">Clone · HTML + CSS</span>
+        <h3>Facebook News Feed</h3>
+        <p>Three-column feed with stories, posts and a CSS-only like button.</p>
+      </div>
+      <span class="arrow">&#8599;</span>
+    </a>
+
+    <a href="#" class="tile project p-ieee">
+      <div class="p-art">IEEE</div>
+      <div class="p-info">
+        <span class="p-tag">Layout · CSS columns</span>
+        <h3>IEEE Paper Template</h3>
+        <p>Two-column A4 conference paper with automatic section numbering.</p>
+      </div>
+      <span class="arrow">&#8599;</span>
+    </a>
+
+    <a href="#" class="tile project p-tt">
+      <div class="p-art">&#128197;</div>
+      <div class="p-info">
+        <span class="p-tag">Tables · HTML + CSS</span>
+        <h3>Class Timetable</h3>
+        <p>The BSCS-V-B university timetable rebuilt as a semantic HTML table.</p>
+      </div>
+      <span class="arrow">&#8599;</span>
+    </a>
+
+    <!-- Education tile -->
+    <section class="tile edu">
+      <h2>Education</h2>
+      <ol>
+        <li>
+          <time>2024 – now</time>
+          <div><b>BS Computer Science</b><small>Air University, Islamabad</small></div>
+        </li>
+        <li>
+          <time>Fall 2026</time>
+          <div><b>Current courses</b><small>Full Stack Web Dev · DAA · AI · Operating Systems · Linear Algebra</small></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Quote tile -->
+    <section class="tile quote">
+      <p>&ldquo;Simplicity is the soul of efficiency.&rdquo;</p>
+      <small>My design motto</small>
+    </section>
+
+    <!-- Contact tile -->
+    <section class="tile contact" id="contact">
+      <h2>Let's build something together.</h2>
+      <p>Have an internship, project or idea? My inbox is open.</p>
+      <div class="links">
+        <a href="mailto:abdullah.khan@example.com">&#9993; Email</a>
+        <a href="https://github.com/">&lt;/&gt; GitHub</a>
+        <a href="https://linkedin.com/">in LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">&copy; 2026 Abdullah Khan · Handcrafted with HTML &amp; CSS</footer>
+</body>
+</html>
