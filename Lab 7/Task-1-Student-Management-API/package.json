@@ -1,0 +1,20 @@
+{
+  "name": "campus-sms-api",
+  "version": "1.0.0",
+  "description": "Lab 7 Task 1 - Student Management System REST API (Express, in-memory storage)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "author": "Shahzeb Hussain",
+  "license": "ISC",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

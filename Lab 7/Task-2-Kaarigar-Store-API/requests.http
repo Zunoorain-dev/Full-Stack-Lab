@@ -1,0 +1,186 @@
+### Kaarigar Store API
+### 1) npm install   2) npm start   3) run the two "login" requests first;
+### their tokens are reused automatically below (VS Code REST Client).
+
+@api = http://localhost:4000/api
+
+### API overview
+GET http://localhost:4000/
+
+# ================================ AUTH ================================
+
+### Sign up
+POST {{api}}/auth/signup
+Content-Type: application/json
+
+{ "name": "Hassan Javed", "email": "hassan@example.pk", "password": "hassan123" }
+
+### Log in as customer (seeded)
+# @name customer
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "shahzeb@kaarigar.pk", "password": "Shahzeb@123" }
+
+### Log in as admin (seeded)
+# @name admin
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@kaarigar.pk", "password": "Admin@123" }
+
+### My profile
+GET {{api}}/auth/me
+Authorization: Bearer {{customer.response.body.data.token}}
+
+# ============================== PRODUCTS ==============================
+
+### Browse (q, category, origin, minPrice, maxPrice, inStock=true, sort=newest|price|-price|rating|name, page, limit)
+GET {{api}}/products?category=Home Decor&sort=-price
+
+### Search
+GET {{api}}/products?q=multan
+
+### Categories with "from" price
+GET {{api}}/products/categories
+
+### One product (with rating and latest reviews)
+GET {{api}}/products/1
+
+### Add product (admin)
+POST {{api}}/products
+Content-Type: application/json
+Authorization: Bearer {{admin.response.body.data.token}}
+
+{
+  "name": "Sindhi Rilli Quilt",
+  "category": "Textiles",
+  "origin": "Thar, Sindh",
+  "description": "Hand-stitched patchwork quilt in traditional rilli patterns.",
+  "price": 8500,
+  "stock": 4
+}
+
+### Update price / stock (admin)
+PATCH {{api}}/products/9
+Content-Type: application/json
+Authorization: Bearer {{admin.response.body.data.token}}
+
+{ "price": 7999, "stock": 6 }
+
+### Remove from store (admin, soft delete)
+DELETE {{api}}/products/9
+Authorization: Bearer {{admin.response.body.data.token}}
+
+# ============================== REVIEWS ===============================
+
+### Reviews of a product (with star breakdown)
+GET {{api}}/products/3/reviews
+
+### Write a review (one per user per product)
+# @name myReview
+POST {{api}}/products/3/reviews
+Content-Type: application/json
+Authorization: Bearer {{customer.response.body.data.token}}
+
+{ "rating": 5, "comment": "Comfortable from day one, great stitching." }
+
+### Edit my review
+PATCH {{api}}/reviews/{{myReview.response.body.data.id}}
+Content-Type: application/json
+Authorization: Bearer {{customer.response.body.data.token}}
+
+{ "rating": 4 }
+
+### Delete my review
+DELETE {{api}}/reviews/{{myReview.response.body.data.id}}
+Authorization: Bearer {{customer.response.body.data.token}}
+
+# ================================ CART ================================
+
+### View cart (totals + delivery rule)
+GET {{api}}/cart
+Authorization: Bearer {{customer.response.body.data.token}}
+
+### Add item
+POST {{api}}/cart/items
+Content-Type: application/json
+Authorization: Bearer {{customer.response.body.data.token}}
+
+{ "productId": 2, "qty": 1 }
+
+### Add another item
+POST {{api}}/cart/items
+Content-Type: application/json
+Authorization: Bearer {{customer.response.body.data.token}}
+
+{ "productId": 6, "qty": 2 }
+
+### Change quantity
+PATCH {{api}}/cart/items/6
+Content-Type: application/json
+Authorization: Bearer {{customer.response.body.data.token}}
+
+{ "qty": 1 }
+
+### Remove one item
+DELETE {{api}}/cart/items/6
+Authorization: Bearer {{customer.response.body.data.token}}
+
+### Empty cart
+DELETE {{api}}/cart
+Authorization: Bearer {{customer.response.body.data.token}}
+
+# =============================== ORDERS ===============================
+
+### Checkout (paymentMethod: cod | card | easypaisa | jazzcash)
+# @name order
+POST {{api}}/orders
+Content-Type: application/json
+Authorization: Bearer {{customer.response.body.data.token}}
+
+{
+  "fullName": "Shahzeb Hussain",
+  "phone": "03001234567",
+  "address": "House 12, Street 4, E-9",
+  "city": "Islamabad",
+  "paymentMethod": "cod"
+}
+
+### My orders (optional ?status=pending)
+GET {{api}}/orders
+Authorization: Bearer {{customer.response.body.data.token}}
+
+### One order
+GET {{api}}/orders/{{order.response.body.data.id}}
+Authorization: Bearer {{customer.response.body.data.token}}
+
+### Cancel (pending/confirmed only, stock is returned)
+POST {{api}}/orders/{{order.response.body.data.id}}/cancel
+Authorization: Bearer {{customer.response.body.data.token}}
+
+### All orders (admin)
+GET {{api}}/orders
+Authorization: Bearer {{admin.response.body.data.token}}
+
+### Move order forward (admin): pending -> confirmed -> shipped -> delivered
+PATCH {{api}}/orders/{{order.response.body.data.id}}/status
+Content-Type: application/json
+Authorization: Bearer {{admin.response.body.data.token}}
+
+{ "status": "confirmed" }
+
+# =========================== ERROR EXAMPLES ===========================
+
+### 401 - no token
+GET {{api}}/cart
+
+### 403 - customer trying an admin action
+DELETE {{api}}/products/1
+Authorization: Bearer {{customer.response.body.data.token}}
+
+### 400 - weak password
+POST {{api}}/auth/signup
+Content-Type: application/json
+
+{ "name": "Weak Pass", "email": "weak@example.pk", "password": "12345" }

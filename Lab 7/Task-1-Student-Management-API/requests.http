@@ -1,0 +1,190 @@
+### Student Management System API
+### 1) npm install   2) npm start   3) click "Send Request" (VS Code REST Client) or use Postman
+
+@api = http://localhost:5000/api
+
+### API overview
+GET http://localhost:5000/
+
+# ============================== STUDENTS ==============================
+
+### List (filters: search, program, section, semester | sort: name, -name, rollNo, semester | page, limit)
+GET {{api}}/students?program=BSCS&sort=name
+
+### One student
+GET {{api}}/students/1
+
+### Create
+POST {{api}}/students
+Content-Type: application/json
+
+{
+  "rollNo": "241950",
+  "name": "Hassan Javed",
+  "email": "hassan@students.au.edu.pk",
+  "phone": "03451234567",
+  "program": "BSAI",
+  "section": "B",
+  "semester": 5
+}
+
+### Partial update (PATCH)
+PATCH {{api}}/students/1
+Content-Type: application/json
+
+{ "phone": "03009876543" }
+
+### Full replace (PUT - every required field)
+PUT {{api}}/students/4
+Content-Type: application/json
+
+{
+  "rollNo": "241901",
+  "name": "Mahnoor Iqbal",
+  "email": "mahnoor@students.au.edu.pk",
+  "program": "BSSE",
+  "section": "B",
+  "semester": 4
+}
+
+### Delete (409 if the student has records)
+DELETE {{api}}/students/3
+
+### Delete together with attendance + marks
+DELETE {{api}}/students/3?cascade=true
+
+### Attendance of one student (optional ?course=CS-305)
+GET {{api}}/students/1/attendance
+
+### Marks of one student
+GET {{api}}/students/1/marks
+
+### Report card (attendance + marks per course + GPA)
+GET {{api}}/students/1/report-card
+
+# ============================== TEACHERS ==============================
+
+### List (filters: search, department, course)
+GET {{api}}/teachers?course=CS-305
+
+### Create
+POST {{api}}/teachers
+Content-Type: application/json
+
+{
+  "employeeNo": "FAC-09",
+  "name": "Dr Sadia Khan",
+  "email": "sadia@au.edu.pk",
+  "department": "Artificial Intelligence",
+  "designation": "Assistant Professor",
+  "courses": ["AI-301"]
+}
+
+### Assign courses
+PATCH {{api}}/teachers/3
+Content-Type: application/json
+
+{ "courses": ["SE-210", "CS-305"] }
+
+### Delete (409 if the teacher has recorded attendance/marks)
+DELETE {{api}}/teachers/3
+
+# ============================= ATTENDANCE =============================
+
+### List (filters: studentId, teacherId, course, status, date, from, to)
+GET {{api}}/attendance?course=CS-305&from=2026-11-01&to=2026-11-30
+
+### Mark one student (status: present | absent | late | leave)
+POST {{api}}/attendance
+Content-Type: application/json
+
+{
+  "studentId": 4,
+  "teacherId": 1,
+  "course": "CS-305",
+  "date": "2026-11-02",
+  "status": "late"
+}
+
+### Mark a whole class at once (all-or-nothing)
+POST {{api}}/attendance/bulk
+Content-Type: application/json
+
+{
+  "teacherId": 1,
+  "course": "CS-305",
+  "date": "2026-11-16",
+  "records": [
+    { "studentId": 1, "status": "present" },
+    { "studentId": 2, "status": "present" },
+    { "studentId": 3, "status": "absent" }
+  ]
+}
+
+### Correct a record
+PATCH {{api}}/attendance/3
+Content-Type: application/json
+
+{ "status": "leave" }
+
+### Delete a record
+DELETE {{api}}/attendance/6
+
+# =============================== MARKS ================================
+
+### List (filters: studentId, teacherId, course, assessment | sort: -percentage)
+GET {{api}}/marks?course=CS-305&sort=-percentage
+
+### Add marks (assessment: quiz | assignment | lab | project | mid | final)
+POST {{api}}/marks
+Content-Type: application/json
+
+{
+  "studentId": 2,
+  "teacherId": 1,
+  "course": "CS-305",
+  "assessment": "mid",
+  "obtained": 27,
+  "total": 30
+}
+
+### Fix marks
+PATCH {{api}}/marks/3
+Content-Type: application/json
+
+{ "obtained": 7 }
+
+### Class result of a course (average, highest, pass/fail, ranking)
+GET {{api}}/marks/stats/CS-305
+
+### Delete
+DELETE {{api}}/marks/5
+
+# =========================== ERROR EXAMPLES ===========================
+
+### 400 - field errors
+POST {{api}}/students
+Content-Type: application/json
+
+{ "rollNo": "12", "name": "A", "email": "wrong", "semester": 12 }
+
+### 400 - obtained greater than total
+POST {{api}}/marks
+Content-Type: application/json
+
+{ "studentId": 1, "teacherId": 1, "course": "CS-305", "assessment": "quiz", "obtained": 15, "total": 10 }
+
+### 400 - teacher does not teach this course
+POST {{api}}/attendance
+Content-Type: application/json
+
+{ "studentId": 1, "teacherId": 3, "course": "CS-305", "date": "2026-11-03", "status": "present" }
+
+### 409 - duplicate roll number
+POST {{api}}/students
+Content-Type: application/json
+
+{ "rollNo": "241891", "name": "Copy Cat", "email": "copy@students.au.edu.pk", "program": "BSCS", "section": "A", "semester": 5 }
+
+### 404
+GET {{api}}/students/999
