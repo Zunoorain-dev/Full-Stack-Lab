@@ -1,0 +1,49 @@
+services:
+  kaarigar-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: kaarigar-backend:lab13
+    container_name: kaarigar-lab13-backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3010
+    ports:
+      - "3010:3010"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3010/api"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - kaarigar-net
+
+  kaarigar-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: kaarigar-frontend:lab13
+    container_name: kaarigar-lab13-frontend
+    restart: unless-stopped
+    depends_on:
+      kaarigar-backend:
+        condition: service_healthy
+    environment:
+      PORT: 80
+      BACKEND_UPSTREAM: http://kaarigar-backend:3010
+    ports:
+      - "8081:80"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:80/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    networks:
+      - kaarigar-net
+
+networks:
+  kaarigar-net:
+    driver: bridge

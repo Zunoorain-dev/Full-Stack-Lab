@@ -1,0 +1,156 @@
+### Lab 9 - Kaarigar Store API (NestJS request flow)
+### npm start, then "Send Request" (VS Code REST Client) or copy into Postman.
+### Watch the terminal: every request prints its stages 1..8.
+### Look at the response headers: X-Request-Flow, X-Response-Time, X-Request-Id.
+
+@api = http://localhost:3009/api
+
+### Info
+GET {{api}}
+
+# ============================ FLOW DEMOS =============================
+
+### 1) Full flow: middleware > guard > interceptor > pipe > controller > interceptor
+POST {{api}}/products
+Content-Type: application/json
+x-role: admin
+
+{
+  "name": "Kashmiri Pashmina Stole",
+  "category": "Textiles",
+  "origin": "Neelum Valley",
+  "price": 9500,
+  "stock": 6
+}
+
+### 2) Guard stops it (no x-role) -> 401, filter formats the error
+POST {{api}}/products
+Content-Type: application/json
+
+{ "name": "Anything" }
+
+### 3) Guard stops it (customer is not admin) -> 403
+DELETE {{api}}/products/1
+x-role: customer
+x-customer-id: shahzeb
+
+### 4) Pipe stops it: every problem listed, unknown field "prise" rejected -> 400
+POST {{api}}/products
+Content-Type: application/json
+x-role: admin
+
+{ "name": "ab", "category": "Toys", "prise": 100, "stock": -1 }
+
+### 5) Param pipe stops it -> 400
+GET {{api}}/products/abc
+
+### 6) Service throws -> 404 through the exception filter
+GET {{api}}/products/999
+
+# ============================== PRODUCTS =============================
+
+### Browse with a query DTO (strings converted to numbers / booleans)
+GET {{api}}/products?category=Home Decor&sort=-price&inStock=true&page=1&limit=3
+
+### Search
+GET {{api}}/products?q=multan
+
+### Categories
+GET {{api}}/products/categories
+
+### One product
+GET {{api}}/products/3
+
+### Update (admin)
+PATCH {{api}}/products/4
+Content-Type: application/json
+x-role: admin
+
+{ "price": 3100, "stock": 30 }
+
+### Delete (admin)
+DELETE {{api}}/products/9
+x-role: admin
+
+# =============================== REVIEWS =============================
+
+### Reviews of a product
+GET {{api}}/products/2/reviews
+
+### Add a review (customer)
+POST {{api}}/products/2/reviews
+Content-Type: application/json
+x-role: customer
+x-customer-id: shahzeb
+
+{ "rating": 5, "comment": "Colours are exactly like the photo." }
+
+# ================================ CART ===============================
+
+### My cart
+GET {{api}}/cart
+x-role: customer
+x-customer-id: shahzeb
+
+### Add
+POST {{api}}/cart/items
+Content-Type: application/json
+x-role: customer
+x-customer-id: shahzeb
+
+{ "productId": 2, "qty": 1 }
+
+### Change quantity
+PATCH {{api}}/cart/items/2
+Content-Type: application/json
+x-role: customer
+x-customer-id: shahzeb
+
+{ "qty": 2 }
+
+### Remove item
+DELETE {{api}}/cart/items/2
+x-role: customer
+x-customer-id: shahzeb
+
+# =============================== ORDERS ==============================
+
+### Checkout
+POST {{api}}/orders
+Content-Type: application/json
+x-role: customer
+x-customer-id: shahzeb
+
+{
+  "fullName": "Shahzeb Hussain",
+  "phone": "03001234567",
+  "address": "House 12, Street 4, E-9",
+  "city": "Islamabad",
+  "paymentMethod": "cod"
+}
+
+### My orders
+GET {{api}}/orders
+x-role: customer
+x-customer-id: shahzeb
+
+### One order (lower case id is fixed by OrderIdPipe)
+GET {{api}}/orders/kg-1001
+x-role: customer
+x-customer-id: shahzeb
+
+### Cancel
+POST {{api}}/orders/KG-1001/cancel
+x-role: customer
+x-customer-id: shahzeb
+
+### All orders (admin)
+GET {{api}}/orders
+x-role: admin
+
+### Move order forward (admin)
+PATCH {{api}}/orders/KG-1001/status
+Content-Type: application/json
+x-role: admin
+
+{ "status": "confirmed" }
